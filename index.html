@@ -10,280 +10,213 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
 <style>
   :root{
-    --ink-900:#0B0E14;
-    --ink-850:#0F131B;
-    --ink-800:#131822;
-    --panel:#171D28;
-    --panel-2:#1B2230;
-    --border:#2A3242;
-    --border-soft:#232B3A;
-    --paper:#F3EFE4;
-    --muted:#A6AEC0;
-    --muted-dim:#7B8399;
-    --brass:#CBA135;
-    --brass-soft:#E8C874;
-    --teal:#46C2AE;
-    --teal-soft:#8FE1D2;
-    --peri:#7C8CD8;
-    --clay:#B86B62;
-    --radius:14px;
-    --maxw:1180px;
+    --ink-900:#0B0E14; --ink-850:#0F131B; --ink-800:#131822;
+    --panel:#171D28; --panel-2:#1B2230;
+    --border:#2A3242; --border-soft:#232B3A;
+    --paper:#F3EFE4; --muted:#A6AEC0; --muted-dim:#7B8399;
+    --brass:#CBA135; --brass-soft:#E8C874;
+    --teal:#46C2AE; --teal-soft:#8FE1D2;
+    --peri:#7C8CD8; --clay:#B86B62;
+    --radius:14px; --maxw:1180px;
   }
-
   *{margin:0;padding:0;box-sizing:border-box;}
-
   html{scroll-behavior:smooth;}
-
   body{
     background:
       radial-gradient(ellipse 900px 500px at 15% -10%, rgba(203,161,53,0.10), transparent 60%),
       radial-gradient(ellipse 700px 500px at 100% 10%, rgba(70,194,174,0.08), transparent 55%),
       var(--ink-900);
-    color:var(--paper);
-    font-family:'Space Grotesk', sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    color:var(--paper); font-family:'Space Grotesk', sans-serif; line-height:1.55;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
   }
-
   ::selection{background:var(--brass);color:var(--ink-900);}
-
   a{color:inherit;text-decoration:none;}
-
   .display{font-family:'Fraunces', serif;}
   .mono{font-family:'IBM Plex Mono', monospace;}
-
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
 
-  /* ---------- NAV ---------- */
-  .nav{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    backdrop-filter:blur(14px);
-    background:rgba(11,14,20,0.72);
-    border-bottom:1px solid var(--border-soft);
-  }
-  .nav-inner{
-    max-width:var(--maxw);margin:0 auto;padding:16px 28px;
-    display:flex;align-items:center;justify-content:space-between;
-  }
+  /* NAV */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(14px);
+    background:rgba(11,14,20,0.75);border-bottom:1px solid var(--border-soft);}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:15px 28px;display:flex;align-items:center;justify-content:space-between;}
   .brand{display:flex;align-items:center;gap:10px;}
-  .brand-mark{
-    width:34px;height:34px;border-radius:9px;
-    background:linear-gradient(150deg, var(--brass), #8a6a1f);
-    display:flex;align-items:center;justify-content:center;
-    font-family:'Fraunces',serif;font-weight:700;font-size:16px;color:var(--ink-900);
-    box-shadow:0 4px 18px rgba(203,161,53,0.35);
-  }
-  .brand-word{font-family:'Fraunces',serif;font-weight:600;font-size:17px;letter-spacing:0.02em;}
-  .brand-word span{color:var(--muted-dim);font-weight:400;font-size:13px;margin-left:6px;}
-  .nav-links{display:flex;gap:26px;font-size:13.5px;color:var(--muted);}
-  .nav-links a{padding:6px 0;border-bottom:1px solid transparent;transition:.25s;}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(150deg, var(--brass), #8a6a1f);
+    display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:15px;
+    color:var(--ink-900);box-shadow:0 4px 18px rgba(203,161,53,0.35);}
+  .brand-word{font-family:'Fraunces',serif;font-weight:600;font-size:16px;}
+  .brand-word span{color:var(--muted-dim);font-weight:400;font-size:12.5px;margin-left:5px;}
+  .nav-links{display:flex;gap:20px;font-size:12.5px;color:var(--muted);}
+  .nav-links a{padding:6px 0;border-bottom:1px solid transparent;transition:.25s;white-space:nowrap;}
   .nav-links a:hover{color:var(--brass-soft);border-color:var(--brass-soft);}
-  .nav-badge{
-    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-900);
-    background:var(--teal);padding:5px 11px;border-radius:999px;font-weight:600;
-    letter-spacing:0.03em;white-space:nowrap;
-  }
-  @media(max-width:820px){ .nav-links{display:none;} }
+  .nav-badge{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-900);background:var(--teal);
+    padding:5px 10px;border-radius:999px;font-weight:600;letter-spacing:0.03em;white-space:nowrap;}
+  @media(max-width:900px){ .nav-links{display:none;} }
 
-  /* ---------- HERO ---------- */
-  .hero{
-    padding:150px 0 80px;position:relative;
-  }
-  .eyebrow{
-    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;
-    color:var(--brass-soft);text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;
-    margin-bottom:22px;
-  }
+  /* HERO */
+  .hero{padding:140px 0 70px;position:relative;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;color:var(--brass-soft);
+    text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;}
   .eyebrow::before{content:'';width:26px;height:1px;background:var(--brass-soft);display:block;}
-
-  .hero h1{
-    font-size:clamp(48px,9vw,104px);
-    font-weight:600;
-    line-height:0.98;
-    letter-spacing:-0.01em;
-    margin-bottom:22px;
-  }
-  .hero h1 em{
-    font-style:italic;font-weight:500;
-    background:linear-gradient(100deg, var(--brass-soft), var(--teal-soft));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero-sub{
-    font-size:clamp(17px,2.4vw,21px);color:var(--paper);max-width:640px;font-weight:500;
-    margin-bottom:14px;
-  }
-  .hero-desc{
-    font-size:15.5px;color:var(--muted);max-width:560px;margin-bottom:38px;
-  }
-  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px;}
-  .btn{
-    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;
-    padding:13px 24px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;
-    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
-    cursor:pointer;border:1px solid transparent;
-  }
+  .hero h1{font-size:clamp(46px,9vw,100px);font-weight:600;line-height:0.98;letter-spacing:-0.01em;margin-bottom:20px;}
+  .hero h1 em{font-style:italic;font-weight:500;background:linear-gradient(100deg, var(--brass-soft), var(--teal-soft));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero-sub{font-size:clamp(17px,2.4vw,21px);color:var(--paper);max-width:640px;font-weight:500;margin-bottom:12px;}
+  .hero-desc{font-size:15.5px;color:var(--muted);max-width:580px;margin-bottom:34px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;}
+  .btn{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;padding:13px 24px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .25s ease, box-shadow .25s ease;cursor:pointer;border:1px solid transparent;}
   .btn-primary{background:var(--brass);color:var(--ink-900);}
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(203,161,53,0.35);}
   .btn-ghost{border-color:var(--teal);color:var(--teal-soft);}
   .btn-ghost:hover{background:rgba(70,194,174,0.1);transform:translateY(-2px);}
   .btn:focus-visible{outline:2px solid var(--teal-soft);outline-offset:3px;}
+  .hero-tertiary{font-size:12.5px;color:var(--muted-dim);margin-bottom:46px;}
+  .hero-tertiary a{color:var(--peri);border-bottom:1px dotted var(--peri);}
 
-  /* rhythm strip - signature element */
-  .rhythm-box{
-    border:1px solid var(--border);border-radius:var(--radius);
-    background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
-    padding:26px 28px 18px;
-  }
-  .rhythm-label{
-    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted-dim);
-    text-transform:uppercase;letter-spacing:0.12em;margin-bottom:14px;
-  }
+  .rhythm-box{border:1px solid var(--border);border-radius:var(--radius);
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:26px 28px 18px;}
+  .rhythm-label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted-dim);
+    text-transform:uppercase;letter-spacing:0.12em;margin-bottom:14px;}
   .rhythm-svg{width:100%;height:auto;display:block;}
-  .rhythm-path{
-    fill:none;stroke:url(#pulseGrad);stroke-width:2.5;stroke-linecap:round;
-    stroke-dasharray:900;stroke-dashoffset:900;
-    animation:draw 2.2s ease forwards .3s;
-  }
+  .rhythm-path{fill:none;stroke:url(#pulseGrad);stroke-width:2.5;stroke-linecap:round;
+    stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s ease forwards .3s;}
   @keyframes draw{to{stroke-dashoffset:0;}}
-  .rhythm-days{
-    display:grid;grid-template-columns:repeat(7,1fr);margin-top:10px;
-    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);text-align:center;
-  }
+  .rhythm-days{display:grid;grid-template-columns:repeat(7,1fr);margin-top:10px;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);text-align:center;}
   .rhythm-days b.off{color:var(--clay);}
 
-  /* ---------- SECTION shared ---------- */
-  section{padding:96px 0;position:relative;}
-  .section-head{max-width:640px;margin-bottom:52px;}
-  .section-title{font-size:clamp(30px,4.2vw,44px);font-weight:600;letter-spacing:-0.01em;margin-bottom:14px;}
-  .section-desc{color:var(--muted);font-size:15.5px;}
-
+  section{padding:90px 0;position:relative;}
+  .section-head{max-width:660px;margin-bottom:46px;}
+  .section-title{font-size:clamp(29px,4.2vw,42px);font-weight:600;letter-spacing:-0.01em;margin-bottom:14px;}
+  .section-desc{color:var(--muted);font-size:15px;}
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease;}
   .reveal.in{opacity:1;transform:translateY(0);}
 
-  /* ---------- ENGINES ---------- */
+  /* mini stat strip */
+  .mini-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:22px;}
+  .mini-stats .ms-item{display:flex;align-items:baseline;gap:7px;}
+  .mini-stats .ms-num{font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--brass-soft);font-weight:600;}
+  .mini-stats .ms-label{font-size:10.5px;color:var(--muted-dim);letter-spacing:0.05em;text-transform:uppercase;}
+
+  /* ENGINES */
   .engines{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
   @media(max-width:760px){.engines{grid-template-columns:1fr;}}
-  .engine-card{
-    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
-    padding:34px 30px;transition:transform .3s ease, border-color .3s ease;
-  }
+  .engine-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:34px 30px;
+    transition:transform .3s ease, border-color .3s ease;}
   .engine-card:hover{transform:translateY(-4px);border-color:var(--brass);}
-  .engine-tag{
-    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;
-    padding:4px 10px;border-radius:6px;display:inline-block;margin-bottom:18px;
-  }
+  .engine-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;padding:4px 10px;
+    border-radius:6px;display:inline-block;margin-bottom:18px;}
   .engine-tag.active{background:rgba(203,161,53,0.14);color:var(--brass-soft);}
   .engine-tag.passive{background:rgba(70,194,174,0.14);color:var(--teal-soft);}
-  .engine-card h3{font-family:'Fraunces',serif;font-size:25px;font-weight:600;margin-bottom:12px;}
+  .engine-card h3{font-family:'Fraunces',serif;font-size:24px;font-weight:600;margin-bottom:12px;}
   .engine-card p{color:var(--muted);font-size:14.5px;}
-  .future-note{
-    margin-top:22px;display:flex;gap:10px;align-items:flex-start;
-    border-top:1px dashed var(--border);padding-top:20px;font-size:13px;color:var(--muted-dim);
-  }
+  .future-note{margin-top:22px;display:flex;gap:10px;align-items:flex-start;border-top:1px dashed var(--border);
+    padding-top:20px;font-size:13px;color:var(--muted-dim);}
   .future-note .dot{width:6px;height:6px;border-radius:50%;background:var(--peri);margin-top:6px;flex:none;}
 
-  /* ---------- WEEKLY RHYTHM ---------- */
+  /* WEEKLY RHYTHM */
   .day-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;}
-  .day-card{
-    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
-    padding:24px 22px;display:flex;flex-direction:column;min-height:290px;
-    transition:transform .3s ease, border-color .3s ease;
-  }
+  .day-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:24px 22px;
+    display:flex;flex-direction:column;min-height:300px;transition:transform .3s ease, border-color .3s ease;}
   .day-card:hover{transform:translateY(-4px);border-color:var(--teal);}
-  .day-card.off{
-    background:repeating-linear-gradient(135deg, var(--panel), var(--panel) 10px, var(--ink-800) 10px, var(--ink-800) 20px);
-    justify-content:center;align-items:center;text-align:center;border-style:dashed;
-  }
+  .day-card.off{background:repeating-linear-gradient(135deg, var(--panel), var(--panel) 10px, var(--ink-800) 10px, var(--ink-800) 20px);
+    justify-content:center;align-items:center;text-align:center;border-style:dashed;}
   .day-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
   .day-code{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted-dim);letter-spacing:0.08em;}
-  .day-tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.06em;
-    padding:3px 8px;border-radius:5px;background:rgba(255,255,255,0.05);color:var(--muted);text-transform:uppercase;}
+  .day-tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.06em;padding:3px 8px;border-radius:5px;
+    background:rgba(255,255,255,0.05);color:var(--muted);text-transform:uppercase;}
   .day-card h4{font-family:'Fraunces',serif;font-size:19px;font-weight:600;margin-bottom:14px;}
   .day-card ul{list-style:none;font-size:13px;color:var(--muted);flex:1;}
   .day-card ul li{position:relative;padding-left:16px;margin-bottom:9px;}
   .day-card ul li::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--brass-soft);}
   .day-goal{font-size:12px;color:var(--teal-soft);border-top:1px solid var(--border-soft);padding-top:12px;margin-top:12px;}
+  .day-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;}
+  .day-links a{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--peri);border-bottom:1px dotted var(--peri);}
   .day-card.off h4{color:var(--clay);}
   .day-card.off p{font-size:13px;color:var(--muted-dim);max-width:180px;}
 
-  /* ---------- PLATFORM STACK ---------- */
-  .platform-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;}
-  .platform-col{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:26px;}
-  .platform-col h4{font-family:'Fraunces',serif;font-size:18px;font-weight:600;margin-bottom:6px;}
-  .platform-col .col-sub{font-size:12.5px;color:var(--muted-dim);margin-bottom:20px;}
-  .plat-row{
-    display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
-    padding:14px 0;border-top:1px solid var(--border-soft);
-  }
-  .plat-row:first-of-type{border-top:none;padding-top:0;}
-  .plat-name{font-weight:600;font-size:14.5px;}
-  .plat-note{font-size:12px;color:var(--muted-dim);margin-top:4px;max-width:230px;}
-  .plat-status{
-    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.05em;
-    padding:4px 9px;border-radius:6px;white-space:nowrap;flex:none;text-transform:uppercase;
-  }
+  /* ACCORDIONS */
+  .acc-group{display:flex;flex-direction:column;}
+  .acc-item{border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);margin-bottom:14px;overflow:hidden;}
+  .acc-item:hover{border-color:rgba(203,161,53,0.4);}
+  .acc-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;cursor:pointer;gap:14px;}
+  .acc-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .acc-title h4{font-family:'Fraunces',serif;font-size:17px;font-weight:600;}
+  .acc-sub{font-size:12px;color:var(--muted-dim);width:100%;margin-top:2px;}
+  .acc-right{display:flex;align-items:center;gap:12px;flex:none;}
+  .acc-chevron{transition:transform .3s ease;color:var(--brass-soft);flex:none;}
+  .acc-item.open .acc-chevron{transform:rotate(180deg);}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+  .acc-body-inner{padding:0 22px 24px;}
+  .acc-steps{counter-reset:step;list-style:none;}
+  .acc-steps li{position:relative;padding:11px 0 11px 36px;border-top:1px dashed var(--border-soft);font-size:13.5px;color:var(--muted);}
+  .acc-steps li:first-child{border-top:none;}
+  .acc-steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:9px;width:22px;height:22px;
+    border-radius:50%;background:rgba(203,161,53,0.14);color:var(--brass-soft);font-family:'IBM Plex Mono',monospace;
+    font-size:11px;display:flex;align-items:center;justify-content:center;}
+  .acc-note{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(124,140,216,0.08);
+    border:1px solid rgba(124,140,216,0.25);font-size:12.5px;color:var(--peri);}
+  .acc-note.warn{background:rgba(184,107,98,0.08);border-color:rgba(184,107,98,0.3);color:var(--clay);}
+  .status-chip{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.05em;padding:4px 9px;border-radius:6px;
+    white-space:nowrap;text-transform:uppercase;}
   .st-main{background:rgba(203,161,53,0.16);color:var(--brass-soft);}
   .st-sec{background:rgba(70,194,174,0.14);color:var(--teal-soft);}
   .st-backup{background:rgba(124,140,216,0.16);color:var(--peri);}
   .st-active{background:rgba(70,194,174,0.14);color:var(--teal-soft);}
   .st-optional{background:rgba(184,107,98,0.16);color:var(--clay);}
 
-  /* ---------- TIMELINE ---------- */
+  .subhead-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:38px 0 18px;}
+  .subhead-row h3{font-family:'Fraunces',serif;font-size:20px;font-weight:600;}
+  .subhead-row span{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted-dim);}
+
+  /* TIMELINE */
   .months{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
   @media(max-width:760px){.months{grid-template-columns:1fr;}}
   .month-block{position:relative;padding-left:26px;}
-  .month-block::before{
-    content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;
-    background:linear-gradient(180deg, var(--brass), var(--teal));border-radius:2px;
-  }
+  .month-block::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg, var(--brass), var(--teal));border-radius:2px;}
   .month-head{display:flex;align-items:baseline;gap:10px;margin-bottom:22px;}
   .month-head h3{font-family:'Fraunces',serif;font-size:22px;font-weight:600;}
   .month-head span{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted-dim);}
   .week-row{position:relative;margin-bottom:20px;}
-  .week-row::before{
-    content:'';position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;
-    background:var(--ink-900);border:2px solid var(--brass-soft);
-  }
+  .week-row::before{content:'';position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;
+    background:var(--ink-900);border:2px solid var(--brass-soft);}
   .week-row b{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass-soft);display:block;margin-bottom:3px;}
   .week-row p{font-size:13.5px;color:var(--muted);}
-  .plan-flex-note{
-    margin-top:36px;font-size:13px;color:var(--muted-dim);border-top:1px dashed var(--border);
-    padding-top:20px;
-  }
+  .plan-flex-note{margin-top:36px;font-size:13px;color:var(--muted-dim);border-top:1px dashed var(--border);padding-top:20px;}
 
-  /* ---------- REVENUE ---------- */
-  .rev-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;}
-  @media(max-width:860px){.rev-grid{grid-template-columns:1fr;}}
-  .chart-card{
-    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
-    padding:28px;
-  }
+  /* REVENUE */
+  .bench-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:16px;}
+  .bench-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px;}
+  .bench-card .bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .bench-card h5{font-family:'Fraunces',serif;font-size:16px;font-weight:600;}
+  .bench-card .range{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--teal-soft);margin-bottom:8px;}
+  .bench-card p{font-size:12.5px;color:var(--muted);}
+  .bench-caption{font-size:12px;color:var(--muted-dim);margin-bottom:40px;max-width:640px;}
+
+  .chart-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:28px;}
   .chart-card h4{font-family:'Fraunces',serif;font-size:19px;margin-bottom:4px;}
   .chart-card .cap{font-size:12px;color:var(--muted-dim);margin-bottom:20px;}
-  .stat-stack{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  @media(max-width:860px){.stat-stack{grid-template-columns:repeat(4,1fr);}}
-  @media(max-width:560px){.stat-stack{grid-template-columns:1fr 1fr;}}
-  .stat-card{
-    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
-    padding:22px 18px;text-align:left;
-  }
-  .stat-num{font-family:'Fraunces',serif;font-size:36px;font-weight:600;color:var(--brass-soft);}
-  .stat-label{font-size:11.5px;color:var(--muted);margin-top:6px;letter-spacing:0.02em;}
+  .chart-wrap{position:relative;width:100%;height:320px;}
   .legend-line{display:flex;gap:18px;margin-top:18px;flex-wrap:wrap;}
   .legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);}
   .legend-dot{width:9px;height:9px;border-radius:50%;}
 
-  /* ---------- FOOTER ---------- */
+  .fin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px;}
+  @media(max-width:900px){.fin-grid{grid-template-columns:1fr 1fr;}}
+  .fin-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:22px 18px;}
+  .fin-card.highlight{background:linear-gradient(160deg, rgba(203,161,53,0.14), var(--panel));border-color:var(--brass);}
+  .fin-num{font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:600;color:var(--brass-soft);}
+  .fin-card.highlight .fin-num{font-size:34px;}
+  .fin-label{font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:0.02em;}
+  .rev-disclaimer{margin-top:24px;font-size:12px;color:var(--muted-dim);border-top:1px dashed var(--border);padding-top:18px;max-width:720px;}
+
   footer{padding:70px 0 60px;border-top:1px solid var(--border-soft);text-align:center;}
   footer .display{font-size:26px;font-weight:600;margin-bottom:12px;}
   footer p{color:var(--muted);font-size:14px;max-width:520px;margin:0 auto 6px;}
   footer .signoff{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted-dim);margin-top:22px;}
 
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none !important;transition:none !important;}
-    html{scroll-behavior:auto;}
-  }
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important;} html{scroll-behavior:auto;} }
 </style>
 </head>
 <body>
@@ -296,9 +229,10 @@
     </div>
     <div class="nav-links">
       <a href="#rhythm">Weekly Rhythm</a>
-      <a href="#platforms">Platform Stack</a>
+      <a href="#leadsourcing">Lead Sourcing</a>
+      <a href="#playbooks">Platform Playbooks</a>
       <a href="#timeline">Two-Month Arc</a>
-      <a href="#revenue">Revenue</a>
+      <a href="#revenue">Revenue Analytics</a>
     </div>
     <div class="nav-badge">WEEK 1–8</div>
   </div>
@@ -308,11 +242,12 @@
   <div class="eyebrow">Two-Month Operating Plan · Tahsin &amp; Farhan</div>
   <h1 class="display">Nexvora <em>X</em></h1>
   <div class="hero-sub">A founder-run system for website development and passive income.</div>
-  <p class="hero-desc">This is our operating rhythm for the next two months — what we do, on which day, and why. Not a list of hopes. A schedule we can run, adjust, and hold each other to.</p>
+  <p class="hero-desc">This is our operating rhythm for the next two months — what we do, on which day, why, and exactly how each platform gets worked. Not a list of hopes. A schedule we can run, adjust, and hold each other to.</p>
   <div class="hero-ctas">
     <a href="#rhythm" class="btn btn-primary">See the Weekly Rhythm →</a>
-    <a href="#revenue" class="btn btn-ghost">View Revenue Potential →</a>
+    <a href="#revenue" class="btn btn-ghost">View Revenue Analytics →</a>
   </div>
+  <p class="hero-tertiary">Need the exact steps for a platform? Jump straight to <a href="#playbooks">Platform Playbooks</a>.</p>
 
   <div class="rhythm-box">
     <div class="rhythm-label">Weekly Cadence · Sat → Fri</div>
@@ -347,7 +282,7 @@
     <div class="engine-card reveal">
       <span class="engine-tag passive">ENGINE 02 · PASSIVE</span>
       <h3 class="display">Passive Income Systems</h3>
-      <p>Running quietly beside client work. AI-generated images uploaded to image-licensing platforms, plus task-based earning platforms. Individual payouts are small, but the system is designed to compound while we focus on client work.</p>
+      <p>Running quietly beside client work, in two forms: AI-generated images licensed on image marketplaces, and task-based earning platforms. Individual payouts are small, but the system is designed to compound while we focus on client work.</p>
     </div>
   </div>
   <div class="future-note reveal">
@@ -361,6 +296,12 @@
     <div class="eyebrow">The Operating Rhythm</div>
     <h2 class="section-title display">Seven days, one system</h2>
     <p class="section-desc">This repeats every week for the full two months. Every day has exactly one job.</p>
+    <div class="mini-stats">
+      <div class="ms-item"><span class="ms-num">6</span><span class="ms-label">Work<br>Days</span></div>
+      <div class="ms-item"><span class="ms-num">1</span><span class="ms-label">Rest<br>Day</span></div>
+      <div class="ms-item"><span class="ms-num">3</span><span class="ms-label">Income<br>Streams</span></div>
+      <div class="ms-item"><span class="ms-num">8</span><span class="ms-label">Week<br>Horizon</span></div>
+    </div>
   </div>
   <div class="day-grid">
 
@@ -373,6 +314,7 @@
         <li>List every lead with source and niche, no exceptions</li>
       </ul>
       <div class="day-goal">Goal: maximum leads found and logged.</div>
+      <div class="day-links"><a href="#leadsourcing">Lead sourcing steps →</a></div>
     </div>
 
     <div class="day-card reveal">
@@ -384,6 +326,7 @@
         <li>Sketch initial build plans for the strongest leads</li>
       </ul>
       <div class="day-goal">Goal: a sorted lead sheet ready for Tuesday.</div>
+      <div class="day-links"><a href="#leadsourcing">Lead sourcing steps →</a></div>
     </div>
 
     <div class="day-card reveal">
@@ -393,9 +336,10 @@
         <li>Generate and prepare images for our licensing platforms</li>
         <li>Research trending categories and platform requirements</li>
         <li>Upload to whichever platforms are already approved and live</li>
-        <li>Track Zedge's verification status — can take 1–2 weeks or longer</li>
+        <li>Track Zedge's verification status — no published SLA, budget 1–3 weeks</li>
       </ul>
       <div class="day-goal">Goal: a steady batch of new images live.</div>
+      <div class="day-links"><a href="#acc-zedge">Zedge steps →</a><a href="#acc-vecteezy">Vecteezy steps →</a></div>
     </div>
 
     <div class="day-card reveal">
@@ -408,6 +352,7 @@
         <li>Send cold emails, LinkedIn messages, and Instagram DMs</li>
       </ul>
       <div class="day-goal">Goal: every qualified lead contacted.</div>
+      <div class="day-links"><a href="#acc-freelance">Freelance steps →</a></div>
     </div>
 
     <div class="day-card reveal">
@@ -419,6 +364,7 @@
         <li>Leave RWS TrainAI on hold until we have room for a third stream</li>
       </ul>
       <div class="day-goal">Goal: consistent output, fully tracked.</div>
+      <div class="day-links"><a href="#acc-testbirds">Testbirds steps →</a><a href="#acc-crowdgen">CrowdGen steps →</a></div>
     </div>
 
     <div class="day-card reveal">
@@ -429,6 +375,7 @@
         <li>Cover whichever step didn't get finished: prep, research, or upload</li>
       </ul>
       <div class="day-goal">Goal: the image pipeline never falls behind.</div>
+      <div class="day-links"><a href="#acc-zedge">Zedge steps →</a></div>
     </div>
 
     <div class="day-card off reveal">
@@ -440,65 +387,260 @@
   </div>
 </section>
 
-<section id="platforms" class="wrap">
+<section id="leadsourcing" class="wrap">
+  <div class="section-head reveal">
+    <div class="eyebrow">Lead Sourcing Playbook</div>
+    <h2 class="section-title display">How we actually find clients</h2>
+    <p class="section-desc">Every channel follows the same four moves: find, qualify, log, contact. Click a channel to see the exact steps. Every lead gets tagged by niche — restaurant, clinic, retail, real estate, and so on — not to specialize, but to keep our outreach relevant to what each client actually does.</p>
+  </div>
+
+  <div class="acc-group">
+
+    <div class="acc-item" id="acc-instagram">
+      <div class="acc-head">
+        <div class="acc-title">
+          <h4 class="display">Instagram Leads</h4>
+          <span class="acc-sub">Saturday · Sunday · Tuesday follow-up</span>
+        </div>
+        <div class="acc-right">
+          <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ol class="acc-steps">
+            <li>Search niche and business-category tags or local hashtags — restaurants, clinics, boutiques, gyms, real estate, and beyond</li>
+            <li>Qualify by checking the bio for an active audience and confirming there's no real website — a bare link-in-bio or "coming soon" page still counts as a gap</li>
+            <li>Log the handle, niche, follower count, and website status on the lead sheet</li>
+            <li>Contact with a short, personalized DM that references something specific on their profile</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" id="acc-linkedin">
+      <div class="acc-head">
+        <div class="acc-title">
+          <h4 class="display">LinkedIn Leads</h4>
+          <span class="acc-sub">Saturday · Sunday · Tuesday follow-up</span>
+        </div>
+        <div class="acc-right">
+          <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ol class="acc-steps">
+            <li>Search by industry and location combinations — company pages plus owner or founder profiles</li>
+            <li>Qualify by checking the website link on the company page — missing, broken, or clearly outdated counts as an opportunity</li>
+            <li>Log the company name, contact person, role, industry, and LinkedIn URL</li>
+            <li>Contact with a short connection note, or a direct InMail if already connected</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" id="acc-email">
+      <div class="acc-head">
+        <div class="acc-title">
+          <h4 class="display">Email Leads</h4>
+          <span class="acc-sub">Saturday · Sunday · Tuesday follow-up</span>
+        </div>
+        <div class="acc-right">
+          <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ol class="acc-steps">
+            <li>Pull public business emails from "Contact Us" pages, Google Business listings, or the Instagram/LinkedIn profiles already logged</li>
+            <li>Qualify by confirming it's a monitored inbox, not a generic no-reply address</li>
+            <li>Log the email into the same lead row, so every channel for one client lives on a single line</li>
+            <li>Contact with a short cold email — clear subject line, one example of relevant past work</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="playbooks" class="wrap">
   <div class="section-head reveal">
     <div class="eyebrow">The Platform Stack</div>
-    <h2 class="section-title display">Where the work goes</h2>
-    <p class="section-desc">Every channel has a defined role — main, secondary, or backup — so we always know where to focus first.</p>
+    <h2 class="section-title display">Where the work goes — and exactly how</h2>
+    <p class="section-desc">Every platform has a defined role and a clickable playbook. Open one to see the full step-by-step, from account setup to getting paid.</p>
   </div>
-  <div class="platform-cols">
 
-    <div class="platform-col reveal">
-      <h4 class="display">Image-Selling Platforms</h4>
-      <div class="col-sub">Monday &amp; Thursday — Engine 02</div>
+  <div class="subhead-row"><h3 class="display">Image-Selling Platforms</h3><span>Monday &amp; Thursday · Engine 02</span></div>
+  <div class="acc-group">
 
-      <div class="plat-row">
-        <div><div class="plat-name">Zedge</div><div class="plat-note">Identity verification in progress. Becomes our primary platform once cleared.</div></div>
-        <span class="plat-status st-main">Main · Pending</span>
+    <div class="acc-item" id="acc-zedge">
+      <div class="acc-head">
+        <div class="acc-title">
+          <h4 class="display">Zedge</h4>
+          <span class="acc-sub">Wallpapers, live wallpapers &amp; ringtones · 30M+ monthly users</span>
+        </div>
+        <div class="acc-right"><span class="status-chip st-main">Main · Pending</span>
+          <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
       </div>
-      <div class="plat-row">
-        <div><div class="plat-name">Wallpapers.com</div><div class="plat-note">Our working main platform until Zedge is approved.</div></div>
-        <span class="plat-status st-sec">Secondary · Active</span>
-      </div>
-      <div class="plat-row">
-        <div><div class="plat-name">Vecteezy</div><div class="plat-note">Optional, low priority for now.</div></div>
-        <span class="plat-status st-backup">Backup</span>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ol class="acc-steps">
+            <li>Set up a shared Google Drive project — one folder: "Nexvora X — Zedge"</li>
+            <li>Inside it, an "Images" folder for finished, upload-ready generated wallpapers</li>
+            <li>A separate "Descriptions" sheet — one row per image, with the title, tags, category, and license type Zedge's marketplace form asks for</li>
+            <li>Create the Zedge Premium Marketplace account if it doesn't exist yet</li>
+            <li>Apply at marketplace.zedge.net with at least 6 uploaded items — Zedge reviews for originality before approving a verified seller account</li>
+            <li>Wait for approval. Zedge doesn't publish a fixed review time, so we're budgeting 1–3 weeks as a safe working estimate — keep generating in the meantime so there's a ready backlog the moment it clears</li>
+            <li>Once approved, bulk-upload directly from the Drive folder using the matching descriptions</li>
+            <li>Set pricing: most sellers price wallpapers between $0.25–$1.99 in credit unlocks, or leave content behind a video-ad unlock, which pays roughly 70% of that day's ad rate per unlock</li>
+          </ol>
+          <div class="acc-note">Payout reality check: Zedge pays out quarterly once net earnings hit $200, and earnings under $25 in a 12-month window are forfeited. Established top sellers report $1,000+/month — but that's after months of catalog-building, not a week-one number.</div>
+        </div>
       </div>
     </div>
 
-    <div class="platform-col reveal">
-      <h4 class="display">Freelance Channels</h4>
-      <div class="col-sub">Weekend posting + Tuesday check-ins — Engine 01 backup</div>
-
-      <div class="plat-row">
-        <div><div class="plat-name">Toptal</div></div>
-        <span class="plat-status st-main">Main</span>
+    <div class="acc-item" id="acc-wallpapers">
+      <div class="acc-head">
+        <div class="acc-title">
+          <h4 class="display">Wallpapers.com</h4>
+          <span class="acc-sub">Currently our active working platform</span>
+        </div>
+        <div class="acc-right"><span class="status-chip st-sec">Secondary · Active</span>
+          <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
       </div>
-      <div class="plat-row">
-        <div><div class="plat-name">Gigster</div></div>
-        <span class="plat-status st-sec">Secondary</span>
-      </div>
-      <div class="plat-row">
-        <div><div class="plat-name">Truelancer</div><div class="plat-note">Used for reach and volume, not primary focus.</div></div>
-        <span class="plat-status st-backup">Backup · Volume</span>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ol class="acc-steps">
+            <li>Use the same Drive structure — an "Images" folder and a matching "Descriptions" sheet, adjusted to this platform's required fields</li>
+            <li>Create the contributor account if not already done</li>
+            <li>Submit for review/approval</li>
+            <li>Once live, this is our main upload target until Zedge clears verification</li>
+          </ol>
+          <div class="acc-note warn">We couldn't find a published, independently verifiable payout structure for this platform. Treat it as a bonus/opportunistic channel for now — confirm the real payout terms directly on their contributor page once our account is active, and update this playbook with real numbers as soon as we have them.</div>
+        </div>
       </div>
     </div>
 
-    <div class="platform-col reveal">
-      <h4 class="display">Passive Earning Platforms</h4>
-      <div class="col-sub">Wednesday — Engine 02</div>
+    <div class="acc-item" id="acc-vecteezy">
+      <div class="acc-head">
+        <div class="acc-title">
+          <h4 class="display">Vecteezy</h4>
+          <span class="acc-sub">Vectors, photos &amp; video marketplace</span>
+        </div>
+        <div class="acc-right"><span class="status-chip st-backup">Backup</span>
+          <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ol class="acc-steps">
+            <li>Low priority for now — add once Zedge and Wallpapers.com are running smoothly</li>
+            <li>Choose Free (pay-per-download) or Pro (subscriber revenue share) at signup</li>
+            <li>Free program: $5.00 per 1,000 downloads for images/vectors, $10.00 per 1,000 for video</li>
+            <li>Pro program: 50/50 revenue split on subscriber downloads, sold at a higher price point but reviewed to a higher quality bar</li>
+          </ol>
+          <div class="acc-note">Public range is wide — reported contributor earnings run from about $10 to $5,000 a month, almost entirely driven by portfolio size and age. Early months on a brand-new account will sit at the low end.</div>
+        </div>
+      </div>
+    </div>
 
-      <div class="plat-row">
-        <div><div class="plat-name">Testbirds</div></div>
-        <span class="plat-status st-active">Active</span>
+  </div>
+
+  <div class="subhead-row"><h3 class="display">Freelance Channels</h3><span>Weekend posting + Tuesday check-ins · Engine 01 backup</span></div>
+  <div class="acc-group">
+    <div class="acc-item" id="acc-freelance">
+      <div class="acc-head">
+        <div class="acc-title">
+          <h4 class="display">Toptal · Gigster · Truelancer</h4>
+          <span class="acc-sub">Main, secondary, and backup lead channels</span>
+        </div>
+        <div class="acc-right">
+          <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
       </div>
-      <div class="plat-row">
-        <div><div class="plat-name">CrowdGen</div></div>
-        <span class="plat-status st-active">Active</span>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ol class="acc-steps">
+            <li><b>Toptal — Main.</b> Complete the profile and any skill screening, build out portfolio case studies, and respond to matched engagements first.</li>
+            <li><b>Gigster — Secondary.</b> Keep the profile current, apply to open project briefs, and track proposal responses.</li>
+            <li><b>Truelancer — Backup / Volume.</b> Post service listings and respond to inbound leads — used for reach, not as the primary pipeline.</li>
+            <li>Every Tuesday: check all three for new messages or gigs before sending fresh outreach elsewhere</li>
+          </ol>
+        </div>
       </div>
-      <div class="plat-row">
-        <div><div class="plat-name">RWS TrainAI</div><div class="plat-note">Added later, once the first two are running smoothly.</div></div>
-        <span class="plat-status st-optional">Optional · Later</span>
+    </div>
+  </div>
+
+  <div class="subhead-row"><h3 class="display">Passive Earning Platforms</h3><span>Wednesday · Engine 02</span></div>
+  <div class="acc-group">
+
+    <div class="acc-item" id="acc-testbirds">
+      <div class="acc-head">
+        <div class="acc-title">
+          <h4 class="display">Testbirds</h4>
+          <span class="acc-sub">Crowdtesting — usability &amp; bug testing</span>
+        </div>
+        <div class="acc-right"><span class="status-chip st-active">Active</span>
+          <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ol class="acc-steps">
+            <li>Complete the tester profile — devices, OS, and region, since this determines which tests get offered to us</li>
+            <li>Wait for test invitations. Availability is inconsistent and skews European, so treat this as a supplementary stream, not a guaranteed one</li>
+            <li>Accept and complete assigned usability or bug tests within the given window</li>
+            <li>Document findings in detail — screenshots and clear reproduction steps typically earn a better bonus for critical bugs</li>
+            <li>Convert BirdCoins to cash once the €10 minimum is reached, paid via PayPal roughly two weeks after approval</li>
+          </ol>
+          <div class="acc-note">Public range: testers typically earn $5–$50/month depending on test availability, or roughly €15–20 per individual test when one is assigned.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" id="acc-crowdgen">
+      <div class="acc-head">
+        <div class="acc-title">
+          <h4 class="display">CrowdGen (Appen)</h4>
+          <span class="acc-sub">Search evaluation, data annotation, transcription &amp; more</span>
+        </div>
+        <div class="acc-right"><span class="status-chip st-active">Active</span>
+          <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ol class="acc-steps">
+            <li>Create an account and complete the contributor profile</li>
+            <li>Browse open projects and check the listed pay rate before applying — rates vary a lot by project</li>
+            <li>Pass the qualification assessment for the chosen project — usually unpaid</li>
+            <li>Work through weekly targets: search evaluation, sentiment analysis, data annotation, transcription, or content verification, depending on what's open</li>
+            <li>Track hours against pay per project, and shift time toward whichever is currently paying best</li>
+            <li>Withdraw via PayPal, Payoneer, or Airtm</li>
+          </ol>
+          <div class="acc-note">Public range: commonly cited around $10–15/hour for standard tasks, though real contributor reports vary widely — some as low as $2–4/hour, others reporting $1,000–$3,000 in a strong month. Treat this as inconsistent supplementary income, not a fixed hourly job.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" id="acc-trainai">
+      <div class="acc-head">
+        <div class="acc-title">
+          <h4 class="display">RWS TrainAI</h4>
+          <span class="acc-sub">Held for later</span>
+        </div>
+        <div class="acc-right"><span class="status-chip st-optional">Optional · Later</span>
+          <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <p style="font-size:13.5px;color:var(--muted);">Third earning stream — revisit once Testbirds and CrowdGen are running smoothly and there's spare Wednesday capacity to add a third platform without spreading either of the first two too thin.</p>
+        </div>
       </div>
     </div>
 
@@ -515,51 +657,73 @@
   <div class="months">
     <div class="month-block reveal">
       <div class="month-head"><h3 class="display">Month 1</h3><span>Weeks 1–4 · Foundation</span></div>
-
       <div class="week-row"><b>WEEK 1</b><p>Lead lists started, image pipeline live on approved platforms, Zedge verification submitted.</p></div>
       <div class="week-row"><b>WEEK 2</b><p>First outreach replies come in; first tasks logged on Testbirds and CrowdGen.</p></div>
       <div class="week-row"><b>WEEK 3</b><p>Lead volume compounding, first real client conversations, second and third image batches live.</p></div>
       <div class="week-row"><b>WEEK 4</b><p>First website deal targeted; passive income streams stabilizing.</p></div>
     </div>
-
     <div class="month-block reveal">
       <div class="month-head"><h3 class="display">Month 2</h3><span>Weeks 5–8 · Growth</span></div>
-
       <div class="week-row"><b>WEEK 5</b><p>Zedge hopefully cleared — image plan shifts to the full three-platform rotation.</p></div>
       <div class="week-row"><b>WEEK 6</b><p>Outreach volume scaled up; second client conversation active.</p></div>
       <div class="week-row"><b>WEEK 7</b><p>Passive income compounding steadily; workflow refined and faster to run.</p></div>
       <div class="week-row"><b>WEEK 8</b><p>Two-month review — real numbers checked against targets, plan adjusted for month three.</p></div>
     </div>
   </div>
-
   <p class="plan-flex-note reveal">This two-month plan can be adjusted at any point. If a platform, channel, or day needs to change, we change it — the goal is a working system, not a rigid script.</p>
 </section>
 
 <section id="revenue" class="wrap">
   <div class="section-head reveal">
-    <div class="eyebrow">Revenue Potential</div>
+    <div class="eyebrow">Revenue Analytics</div>
     <h2 class="section-title display">What the system could produce</h2>
-    <p class="section-desc">Illustrative targets, not guarantees — a baseline to track against as real numbers come in.</p>
+    <p class="section-desc">Grounded in what these platforms actually pay, not guesswork.</p>
   </div>
 
-  <div class="rev-grid">
-    <div class="chart-card reveal">
-      <h4 class="display">Projected Revenue by Stream</h4>
-      <div class="cap">$ USD, illustrative target trajectory across the 8-week plan</div>
-      <canvas id="revChart" height="230"></canvas>
-      <div class="legend-line">
-        <div class="legend-item"><span class="legend-dot" style="background:var(--brass-soft)"></span>Website Development</div>
-        <div class="legend-item"><span class="legend-dot" style="background:var(--teal-soft)"></span>Passive Income</div>
-      </div>
+  <div class="subhead-row" style="margin-top:0;"><h3 class="display">Public Earnings Benchmarks</h3><span>Reported by each platform &amp; its contributors</span></div>
+  <div class="bench-grid reveal">
+    <div class="bench-card">
+      <div class="bh"><h5 class="display">Zedge</h5></div>
+      <div class="range">$1,000+ /mo — top creators</div>
+      <p>Payout threshold $200/quarter. Realistic early months are far lower while the catalog and audience build.</p>
     </div>
-
-    <div class="stat-stack">
-      <div class="stat-card reveal"><div class="stat-num" data-count="6">0</div><div class="stat-label">ACTIVE WORK DAYS / WEEK</div></div>
-      <div class="stat-card reveal"><div class="stat-num" data-count="1">0</div><div class="stat-label">REST DAY / WEEK</div></div>
-      <div class="stat-card reveal"><div class="stat-num" data-count="3">0</div><div class="stat-label">INCOME STREAMS</div></div>
-      <div class="stat-card reveal"><div class="stat-num" data-count="8">0</div><div class="stat-label">WEEK PLAN HORIZON</div></div>
+    <div class="bench-card">
+      <div class="bh"><h5 class="display">Vecteezy</h5></div>
+      <div class="range">$10 – $5,000 /mo — wide range</div>
+      <p>$5 per 1,000 downloads on the Free plan. Heavily driven by portfolio size and account age.</p>
+    </div>
+    <div class="bench-card">
+      <div class="bh"><h5 class="display">Testbirds</h5></div>
+      <div class="range">$5 – $50 /mo typical</div>
+      <p>~€15–20 per assigned test plus bonuses. Availability is inconsistent and skews European.</p>
+    </div>
+    <div class="bench-card">
+      <div class="bh"><h5 class="display">CrowdGen</h5></div>
+      <div class="range">$10 – $15 /hr typical</div>
+      <p>Real reports range $2–25/hr depending on project and region. Pay rate is shown before you apply.</p>
     </div>
   </div>
+  <p class="bench-caption reveal">These are publicly reported figures, not something we've earned yet — they set a realistic floor and ceiling for the conservative targets below, sourced from each platform's own documentation and contributor reviews.</p>
+
+  <div class="subhead-row"><h3 class="display">Our 8-Week Target</h3><span>Conservative early-stage estimate</span></div>
+  <div class="chart-card reveal">
+    <h4 class="display">Projected Revenue by Stream</h4>
+    <div class="cap">$ USD per week · built from the low end of the benchmarks above, since every account here is brand new</div>
+    <div class="chart-wrap"><canvas id="revChart"></canvas></div>
+    <div class="legend-line">
+      <div class="legend-item"><span class="legend-dot" style="background:#E8C874"></span>Website Development</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#8FE1D2"></span>Image-Selling Platforms</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#7C8CD8"></span>Task-Based Platforms</div>
+    </div>
+  </div>
+
+  <div class="fin-grid">
+    <div class="fin-card reveal"><div class="fin-num" data-target="0">$0</div><div class="fin-label">WEBSITE DEV · 8-WEEK TOTAL</div></div>
+    <div class="fin-card reveal"><div class="fin-num" data-target="0">$0</div><div class="fin-label">IMAGE PLATFORMS · 8-WEEK TOTAL</div></div>
+    <div class="fin-card reveal"><div class="fin-num" data-target="0">$0</div><div class="fin-label">TASK PLATFORMS · 8-WEEK TOTAL</div></div>
+    <div class="fin-card highlight reveal"><div class="fin-num" data-target="0">$0</div><div class="fin-label">COMBINED TWO-MONTH POTENTIAL</div></div>
+  </div>
+  <p class="rev-disclaimer reveal">These totals are calculated live from the weekly figures in the chart above — change the plan, and the totals change with it. They're a planning target, not a guarantee: real earnings depend on approval timing, output volume, and how each platform's market behaves week to week.</p>
 </section>
 
 <footer>
@@ -574,66 +738,109 @@
   // Scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  },{threshold:0.12});
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.1});
   revealEls.forEach(el=>io.observe(el));
 
-  // Count-up stats
-  const countEls = document.querySelectorAll('.stat-num');
-  const cio = new IntersectionObserver((entries)=>{
+  // Accordion
+  document.querySelectorAll('.acc-head').forEach(head=>{
+    head.addEventListener('click', ()=>{
+      const item = head.closest('.acc-item');
+      const body = item.querySelector('.acc-body');
+      const isOpen = item.classList.contains('open');
+      if(isOpen){
+        body.style.maxHeight = body.scrollHeight + 'px';
+        requestAnimationFrame(()=>{ body.style.maxHeight = '0px'; });
+        item.classList.remove('open');
+      } else {
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  function openFromHash(){
+    const id = location.hash.replace('#','');
+    if(!id) return;
+    const item = document.getElementById(id);
+    if(item && item.classList.contains('acc-item') && !item.classList.contains('open')){
+      item.classList.add('open');
+      const body = item.querySelector('.acc-body');
+      body.style.maxHeight = body.scrollHeight + 'px';
+      setTimeout(()=> item.scrollIntoView({behavior:'smooth', block:'center'}), 150);
+    } else if(item){
+      setTimeout(()=> item.scrollIntoView({behavior:'smooth', block:'center'}), 150);
+    }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  window.addEventListener('load', openFromHash);
+
+  // Revenue datasets — single source of truth for chart + stat totals
+  const revenueData = {
+    labels: ['W1','W2','W3','W4','W5','W6','W7','W8'],
+    webdev:   [0, 50, 120, 200, 350, 500, 650, 850],
+    images:   [0, 0, 5, 15, 30, 50, 80, 120],
+    tasks:    [10, 20, 30, 40, 50, 60, 75, 90]
+  };
+  const sum = (arr)=> arr.reduce((a,b)=>a+b,0);
+  const totals = {
+    webdev: sum(revenueData.webdev),
+    images: sum(revenueData.images),
+    tasks: sum(revenueData.tasks)
+  };
+  totals.combined = totals.webdev + totals.images + totals.tasks;
+
+  const finCards = document.querySelectorAll('.fin-card .fin-num');
+  const finTargets = [totals.webdev, totals.images, totals.tasks, totals.combined];
+  finCards.forEach((el,i)=> el.setAttribute('data-target', finTargets[i]));
+
+  const finIO = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
       if(e.isIntersecting){
         const el = e.target;
-        const target = parseInt(el.getAttribute('data-count'),10);
+        const target = parseInt(el.getAttribute('data-target'),10);
         let cur = 0;
-        const step = Math.max(1, Math.round(target/24));
+        const step = Math.max(1, Math.round(target/30));
         const tick = ()=>{
           cur += step;
-          if(cur >= target){ el.textContent = target; return; }
-          el.textContent = cur;
+          if(cur >= target){ el.textContent = '$' + target.toLocaleString(); return; }
+          el.textContent = '$' + cur.toLocaleString();
           requestAnimationFrame(tick);
         };
         tick();
-        cio.unobserve(el);
+        finIO.unobserve(el);
       }
     });
   },{threshold:0.4});
-  countEls.forEach(el=>cio.observe(el));
+  finCards.forEach(el=>finIO.observe(el));
 
-  // Revenue chart
+  // Chart
   window.addEventListener('load', ()=>{
-    const ctx = document.getElementById('revChart');
-    if(!ctx || !window.Chart) return;
-    const gradBrass = ctx.getContext('2d').createLinearGradient(0,0,0,220);
-    gradBrass.addColorStop(0,'rgba(203,161,53,0.35)');
-    gradBrass.addColorStop(1,'rgba(203,161,53,0)');
-    const gradTeal = ctx.getContext('2d').createLinearGradient(0,0,0,220);
-    gradTeal.addColorStop(0,'rgba(70,194,174,0.35)');
-    gradTeal.addColorStop(1,'rgba(70,194,174,0)');
+    const canvas = document.getElementById('revChart');
+    if(!canvas || !window.Chart) return;
+    const c2d = canvas.getContext('2d');
+    const gradBrass = c2d.createLinearGradient(0,0,0,300);
+    gradBrass.addColorStop(0,'rgba(203,161,53,0.30)'); gradBrass.addColorStop(1,'rgba(203,161,53,0)');
+    const gradTeal = c2d.createLinearGradient(0,0,0,300);
+    gradTeal.addColorStop(0,'rgba(70,194,174,0.28)'); gradTeal.addColorStop(1,'rgba(70,194,174,0)');
+    const gradPeri = c2d.createLinearGradient(0,0,0,300);
+    gradPeri.addColorStop(0,'rgba(124,140,216,0.28)'); gradPeri.addColorStop(1,'rgba(124,140,216,0)');
 
-    new Chart(ctx, {
+    new Chart(canvas, {
       type: 'line',
       data: {
-        labels: ['W1','W2','W3','W4','W5','W6','W7','W8'],
+        labels: revenueData.labels,
         datasets: [
-          {
-            label:'Website Development',
-            data:[0,50,120,200,350,500,650,850],
-            borderColor:'#E8C874', backgroundColor:gradBrass,
-            tension:0.4, fill:true, pointRadius:3, pointBackgroundColor:'#E8C874', borderWidth:2.5
-          },
-          {
-            label:'Passive Income',
-            data:[5,10,20,35,55,80,110,150],
-            borderColor:'#8FE1D2', backgroundColor:gradTeal,
-            tension:0.4, fill:true, pointRadius:3, pointBackgroundColor:'#8FE1D2', borderWidth:2.5
-          }
+          { label:'Website Development', data:revenueData.webdev, borderColor:'#E8C874', backgroundColor:gradBrass,
+            tension:0.4, fill:true, pointRadius:3, pointBackgroundColor:'#E8C874', borderWidth:2.5 },
+          { label:'Image-Selling Platforms', data:revenueData.images, borderColor:'#8FE1D2', backgroundColor:gradTeal,
+            tension:0.4, fill:true, pointRadius:3, pointBackgroundColor:'#8FE1D2', borderWidth:2.5 },
+          { label:'Task-Based Platforms', data:revenueData.tasks, borderColor:'#7C8CD8', backgroundColor:gradPeri,
+            tension:0.4, fill:true, pointRadius:3, pointBackgroundColor:'#7C8CD8', borderWidth:2.5 }
         ]
       },
       options: {
-        responsive:true,
+        responsive:true, maintainAspectRatio:false,
         plugins:{ legend:{display:false},
           tooltip:{ callbacks:{ label:(c)=>` ${c.dataset.label}: $${c.formattedValue}` },
             backgroundColor:'#171D28', borderColor:'#2A3242', borderWidth:1, titleColor:'#F3EFE4', bodyColor:'#A6AEC0' } },
